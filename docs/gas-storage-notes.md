@@ -24,3 +24,9 @@ Bounds are inclusive. A value of zero is valid when `minValue` is zero. The sepa
 ## Batch helper
 
 `batchReport` is admin-only and writes several reports in one transaction. It still applies the same bounds and reporter cap checks as `report`.
+
+## Edge cases
+
+- One reporter returns that reporter value.
+- Two reporters return the lower value plus half the difference.
+- An empty reporter set reverts with `NoReports`.
